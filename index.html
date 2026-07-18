@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Lecciones - Matemáticas</title>
+<style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #eef2f3; color: #333; text-align: center; padding: 20px; }
+    .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    h1 { color: #2c3e50; }
+    #question { font-size: 2em; margin: 20px 0; color: #2980b9; }
+    input { font-size: 1.5em; padding: 10px; width: 150px; text-align: center; border: 2px solid #bdc3c7; border-radius: 5px; }
+    button { font-size: 1em; padding: 10px 20px; background-color: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+    button:hover { background-color: #219150; }
+    #feedback { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Simulador de Lecciones</h1>
+        <p>Responde correctamente para practicar:</p>
+        <div id="question">Cargando...</div>
+        <input type="number" id="answer" placeholder="Respuesta">
+        <br>
+        <button onclick="checkAnswer()">Enviar Respuesta</button>
+        <p id="feedback"></p>
+    </div>
+
+<script>
+    let currentTask = {};
+    function generateQuestion() {
+        const types = ['multiplication', 'square', 'cube'];
+        const type = types[Math.floor(Math.random() * types.length)];
+        const num = Math.floor(Math.random() * 12) + 1;
+        
+        if (type === 'multiplication') {
+            const num2 = Math.floor(Math.random() * 12) + 1;
+            currentTask = { question: `${num} × ${num2} = ?`, answer: num * num2 };
+        } else if (type === 'square') {
+            currentTask = { question: `${num}² = ?`, answer: num * num };
+        } else {
+            currentTask = { question: `${num}³ = ?`, answer: num * num * num };
+        }
+        document.getElementById('question').innerText = currentTask.question;
+        document.getElementById('answer').value = '';
+    }
+    
+    function checkAnswer() {
+        const userAns = parseInt(document.getElementById('answer').value);
+        const feedback = document.getElementById('feedback');
+        if (userAns === currentTask.answer) {
+            feedback.innerText = "¡Correcto! 🎉";
+            feedback.style.color = "green";
+        } else {
+            feedback.innerText = `Incorrecto. La respuesta era ${currentTask.answer}.`;
+            feedback.style.color = "red";
+        }
+        setTimeout(generateQuestion, 2000);
+    }
+    generateQuestion();
+</script>
+</body>
+</html>
